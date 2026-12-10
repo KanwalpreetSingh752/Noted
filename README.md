@@ -41,7 +41,7 @@ No external Java packages or frameworks are required.
 - Windows 10 or Windows 11
 - Java 17 or newer
 - Command Prompt or PowerShell
-- Internet access for the one-line installation
+- Internet access 
 
 Check Java:
 
@@ -58,9 +58,9 @@ winget install --id Microsoft.OpenJDK.17 --exact
 
 Close and reopen Command Prompt after installing Java.
 
-## Install without cloning
+## Installation
 
-Open Command Prompt on a new Windows PC and run:
+Open Command Prompt and run:
 
 ```bat
 curl.exe -L https://raw.githubusercontent.com/KanwalpreetSingh752/Noted/main/install.ps1 -o %TEMP%\install-noted.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File %TEMP%\install-noted.ps1 -JarUrl https://github.com/KanwalpreetSingh752/Noted/releases/download/v1.0.0/noted.jar
@@ -72,8 +72,6 @@ The installer:
 2. Installs it in `%LOCALAPPDATA%\Programs\Noted`
 3. Creates a `noted.bat` launcher
 4. Adds the installation directory to the current Windows user `PATH`
-
-No Git clone and no administrator privileges are required.
 
 Open a **new** Command Prompt so it loads the updated `PATH`, then verify the
 installation:
