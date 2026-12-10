@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $false)]
-    [string]$JarUrl
+    [string]$JarUrl = "https://github.com/KanwalpreetSingh752/Noted/releases/download/v1.0.0/noted.jar"
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,7 +17,19 @@ if ([string]::IsNullOrWhiteSpace($JarUrl)) {
 }
 
 if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
-    throw "Java 17 or newer is required. Install Java, reopen Command Prompt, and retry."
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        winget install --id Microsoft.OpenJDK.17 --exact --accept-package-agreements --accept-source-agreements --silent
+        if ($LASTEXITCODE -ne 0) {
+            throw "Java 17 could not be installed automatically. Install it from https://learn.microsoft.com/java/openjdk/download"
+        }
+
+        $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" +
+            [Environment]::GetEnvironmentVariable("Path", "User")
+    }
+}
+
+if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
+    throw "Java 17 or newer is required. Reopen PowerShell after installing Java and retry."
 }
 
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
